@@ -348,8 +348,8 @@
       reku: { makerFee: 0.0010555, takerFee: 0.0010555 },
       pintu: { makerFee: 0.0012555, takerFee: 0.0017555 },
       indodax: {
-        regular: { makerFee: 0.0010555, takerFee: 0.0020555 },
-        vip:     { makerFee: 0.0000555, takerFee: 0.0010555 }
+        regular: { makerFee: 0.001111, takerFee: 0.002111 },
+        vip:     { makerFee: 0.000111, takerFee: 0.001111 }
       },
       tokocrypto: {
         regular: { makerFee: 0.001222, takerFee: 0.002222 },
@@ -369,8 +369,8 @@
       reku: { makerFee: 0.0031555, takerFee: 0.0031555 },
       pintu: { makerFee: 0.0033555, takerFee: 0.0038555 },
       indodax: {
-        regular: { makerFee: 0.0031555, takerFee: 0.0041555 },
-        vip:     { makerFee: 0.0021555, takerFee: 0.0031555 }
+        regular: { makerFee: 0.003211, takerFee: 0.004211 },
+        vip:     { makerFee: 0.002211, takerFee: 0.003211 }
       },
       tokocrypto: {
         regular: { makerFee: 0.003322, takerFee: 0.004322 },
@@ -418,8 +418,8 @@
       renderShell();
       bindEvents();
       initTheme();
-      //refreshAll();
-      //startCountdown();
+      refreshAll();
+      startCountdown();
     }
 
     function setSimMode(mode) {
@@ -557,7 +557,7 @@
         state.countdown -= 1;
         if (state.countdown <= 0) {
           state.countdown = REFRESH_SECONDS;
-          //refreshAll();
+          refreshAll();
         }
         els.countdown.textContent = formatCountdown(state.countdown);
         renderSourceAges();
