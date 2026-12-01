@@ -418,7 +418,7 @@
       renderShell();
       bindEvents();
       initTheme();
-      //refreshAll();
+      refreshAll();
       startCountdown();
     }
 
@@ -970,80 +970,81 @@
         btn.disabled = true;
         btn.textContent = "⏳";
 
-    const sizeInput = document.getElementById("calc-usdt-size");
-    const rawAmount = sizeInput ? sizeInput.value.replace(/\./g, "") : "100";
-    const amount = parseFloat(rawAmount) || 100;
+        const sizeInput = document.getElementById("calc-usdt-size");
+        const rawAmount = sizeInput ? sizeInput.value.replace(/\./g, "") : "100";
+        const amount = parseFloat(rawAmount) || 100;
 
-    const getUiTakerRate = (id) => {
-      const el = document.getElementById(id);
-      if (!el) return 0;
-      const clean = el.textContent.replace(/[^\d]/g, "");
-      return parseInt(clean, 10) || 0;
-    };
+        const getUiTakerRate = (id) => {
+          const el = document.getElementById(id);
+          if (!el) return 0;
+          const clean = el.textContent.replace(/[^\d]/g, "");
+          return parseInt(clean, 10) || 0;
+        };
 
-    const indodaxTaker = getUiTakerRate("rate-t-indodax");
-    const tokoTaker    = getUiTakerRate("rate-t-tokocrypto");
-    const pintuTaker   = getUiTakerRate("rate-t-pintu");
-    const rekuTaker    = getUiTakerRate("rate-t-reku");
+        const indodaxTaker = getUiTakerRate("rate-t-indodax");
+        const tokoTaker    = getUiTakerRate("rate-t-tokocrypto");
+        const pintuTaker   = getUiTakerRate("rate-t-pintu");
 
-    let validTakers = [indodaxTaker, tokoTaker, pintuTaker, rekuTaker].filter(val => val > 0);
+        // Reku di-exclude dari perhitungan bestTaker
+        let validTakers = [indodaxTaker, tokoTaker, pintuTaker].filter(val => val > 0);
 
-    if (validTakers.length === 0 && state.exchanges) {
-      Object.keys(state.exchanges).forEach(key => {
-        const ex = state.exchanges[key];
-        if (ex && !ex.error) {
-          if (currentSimMode === 'buy' && ex.asks && ex.asks[0]) validTakers.push(ex.asks[0].price);
-          if (currentSimMode === 'sell' && ex.bids && ex.bids[0]) validTakers.push(ex.bids[0].price);
+        if (validTakers.length === 0 && state.exchanges) {
+          Object.keys(state.exchanges).forEach(key => {
+            if (key === "reku") return; // Exclude Reku pada fallback
+            const ex = state.exchanges[key];
+            if (ex && !ex.error) {
+              if (currentSimMode === 'buy' && ex.asks && ex.asks[0]) validTakers.push(ex.asks[0].price);
+              if (currentSimMode === 'sell' && ex.bids && ex.bids[0]) validTakers.push(ex.bids[0].price);
+            }
+          });
         }
-      });
+
+        if (validTakers.length === 0) {
+          showToast("❌ Data kurs belum tampil di layar.", "error");
+          return;
+        }
+
+        let bestTaker = 0;
+        if (currentSimMode === 'buy') {
+          bestTaker = Math.min(...validTakers);
+        } else {
+          bestTaker = Math.max(...validTakers);
+        }
+
+        const now = new Date();
+        const tanggal = String(now.getDate()).padStart(2, '0') + '/' + 
+                        String(now.getMonth() + 1).padStart(2, '0') + '/' + 
+                        now.getFullYear();
+                        
+        const jam = String(now.getHours()).padStart(2, '0') + ':' + 
+                    String(now.getMinutes()).padStart(2, '0') + ':' + 
+                    String(now.getSeconds()).padStart(2, '0');
+
+        const GSHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwBklkZJR7J1SqiHYXWQN38JlgUw_vJForXCZnV-CNUt1JrhublsqsWQG7Rnht_aFWx/exec";
+
+        const formData = new URLSearchParams();
+        formData.append("tanggal", tanggal);
+        formData.append("jam", jam);
+        formData.append("amount", amount);
+        formData.append("bestTaker", bestTaker);
+
+        await fetch(GSHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        });
+
+        showToast("Sukses Request");
+
+      } catch (err) {
+        console.error("Gagal push ke GSheet:", err);
+        showToast("❌ Gagal mengirim data", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     }
-
-    if (validTakers.length === 0) {
-      showToast("❌ Data kurs belum tampil di layar.", "error");
-      return;
-    }
-
-    let bestTaker = 0;
-    if (currentSimMode === 'buy') {
-      bestTaker = Math.min(...validTakers);
-    } else {
-      bestTaker = Math.max(...validTakers);
-    }
-
-    const now = new Date();
-    const tanggal = String(now.getDate()).padStart(2, '0') + '/' + 
-                    String(now.getMonth() + 1).padStart(2, '0') + '/' + 
-                    now.getFullYear();
-                    
-    const jam = String(now.getHours()).padStart(2, '0') + ':' + 
-                String(now.getMinutes()).padStart(2, '0') + ':' + 
-                String(now.getSeconds()).padStart(2, '0');
-
-    const GSHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwBklkZJR7J1SqiHYXWQN38JlgUw_vJForXCZnV-CNUt1JrhublsqsWQG7Rnht_aFWx/exec";
-
-    const formData = new URLSearchParams();
-    formData.append("tanggal", tanggal);
-    formData.append("jam", jam);
-    formData.append("amount", amount);
-    formData.append("bestTaker", bestTaker);
-
-    await fetch(GSHEET_WEBAPP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: formData.toString()
-    });
-
-    showToast("Sukses Request");
-
-  } catch (err) {
-    console.error("Gagal push ke GSheet:", err);
-    showToast("❌ Gagal mengirim data", "error");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
-  }
-}
 
     function renderExchanges() {
       exchangeConfigs.forEach((config) => {
