@@ -99,68 +99,39 @@
     .bca-rate-number.trend-sell { color: var(--sell); }
     .meta { font-size: 11px; color: var(--muted); }
     .sim-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .sim-top-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 4px; }
-    .sim-title-heading { font-size: 11.5px; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; text-align: center; }
     
-    .sim-mode-toggle { display: inline-flex; background: var(--surface-2); border-radius: 5px; border: 1px solid var(--line); padding: 2px; align-items: center; }
-    .sim-mode-btn { border: none; background: transparent; padding: 2px 10px; font-size: 10.5px; font-weight: 700; border-radius: 4px; cursor: pointer; color: var(--muted); min-height: 22px; height: 22px; }
+    .sim-mode-toggle { display: inline-flex; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); padding: 2px; align-items: center; }
+    .sim-mode-btn { border: none; background: transparent; padding: 4px 12px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; color: var(--muted); min-height: 28px; }
     .sim-mode-btn.active-buy { background: var(--buy); color: #ffffff; }
     .sim-mode-btn.active-sell { background: var(--sell); color: #ffffff; }
 
-    button.btn-camera-partial { 
-      border-color: #245b87; 
-      background: #245b87; 
-      color: #ffffff; 
-      font-size: 12px; 
-      padding: 0 8px; 
-      min-height: 24px; 
-      height: 24px;
-      margin-right: 2px; 
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 5px;
-    }
-
-    .sim-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; }
-    .sim-controls { display: flex; flex-direction: column; gap: 4px; flex: 0 0 185px; }
+    .sim-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; }
+    .sim-controls { display: flex; flex-direction: column; gap: 5px; flex: 0 0 185px; }
     .sim-input-wrapper { display: flex; flex-direction: column; gap: 2px; }
     .sim-input-wrapper label { font-size: 10px; color: var(--muted); font-weight: 500; line-height: 1.1; }
-    .sim-input-wrapper input, .sim-input-wrapper select { 
-      width: 100%; 
-      min-height: 22px; 
-      height: 22px; 
-      font-weight: 700; 
-      font-size: 11.5px; 
-      border: 1px solid var(--line); 
-      border-radius: 4px; 
-      background: var(--surface-2); 
-      color: var(--ink); 
-      text-align: center; 
-      padding: 0 6px;
-    }
+    .sim-input-wrapper input, .sim-input-wrapper select { width: 100%; min-height: 24px; height: 24px; font-weight: 700; font-size: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); text-align: center; padding: 0 6px; }
     .sim-gross-box {
       width: 100%;
-      min-height: 22px;
-      height: 22px;
+      min-height: 24px;
+      height: 24px;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: 5px;
       background: var(--surface-2);
       color: var(--ink);
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0 6px;
     }
-    .sim-results-wrapper { display: flex; gap: 10px; flex: 1; justify-content: flex-end; align-items: center; }
-    .sim-exchange-result { background: var(--surface-2); border-radius: 6px; padding: 9px 12px; min-width: 162px; display: flex; flex-direction: column; gap: 3px; }
-    .sim-select-wrapper { margin-top: 3px; padding-top: 5px; border-top: 1px dashed var(--line); }
-    .sim-select-wrapper select { width: 100%; min-height: 24px; height: 24px; font-size: 11px; font-weight: 600; padding: 0 4px; text-align-last: center; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); }
+    .sim-results-wrapper { display: flex; gap: 12px; flex: 1; justify-content: flex-end; align-items: stretch; }
+    .sim-exchange-result { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; min-width: 175px; display: flex; flex-direction: column; gap: 4px; }
+    .sim-select-wrapper { margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--line); }
+    .sim-select-wrapper select { width: 100%; min-height: 26px; height: 26px; font-size: 11px; font-weight: 600; padding: 0 4px; text-align-last: center; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
     .sim-ex-title { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .sim-rate-row { display: flex; justify-content: space-between; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .sim-rate-row { display: flex; justify-content: space-between; font-size: 12px; font-variant-numeric: tabular-nums; }
     .sim-rate-row .rate-val { font-weight: 700; }
     .sim-rate-row .rate-val.m { color: var(--buy); }
     .sim-rate-row .rate-val.t { color: var(--info); }
@@ -306,18 +277,19 @@
         </div>
 
         <div class="simulator-panel">
+          <div class="sim-header">
+            <span id="sim-title-label">SIMULASI BELI USDT</span>
+            <div style="display: flex; align-items: center;">
+              <button class="btn-camera-partial" id="screenshot-quote-btn" type="button" onclick="copyQuoteScreenshot()">📸</button>
+              <div class="sim-mode-toggle">
+                <button type="button" class="sim-mode-btn active-buy" id="btn-mode-buy" onclick="setSimMode('buy')">Beli</button>
+                <button type="button" class="sim-mode-btn" id="btn-mode-sell" onclick="setSimMode('sell')">Jual</button>
+              </div>
+            </div>
+          </div>
+
           <div class="sim-row">
             <div class="sim-controls">
-              <div class="sim-top-controls">
-                <button class="btn-camera-partial" id="screenshot-quote-btn" type="button" onclick="copyQuoteScreenshot()">📸</button>
-                <div class="sim-mode-toggle">
-                  <button type="button" class="sim-mode-btn active-buy" id="btn-mode-buy" onclick="setSimMode('buy')">Beli</button>
-                  <button type="button" class="sim-mode-btn" id="btn-mode-sell" onclick="setSimMode('sell')">Jual</button>
-                </div>
-              </div>
-
-              <div class="sim-title-heading" id="sim-title-label">SIMULASI BELI USDT</div>
-
               <div class="sim-input-wrapper">
                 <label for="calc-usdt-size" id="sim-input-label">Ukuran Beli USDT (Neto)</label>
                 <input type="text" id="calc-usdt-size" value="100" oninput="formatNumberInput(this); calculateSimulatedRates();">
