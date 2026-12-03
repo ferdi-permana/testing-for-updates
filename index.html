@@ -1222,7 +1222,7 @@
               const grossMaker = calcGrossUsdt(targetSize, config.makerFee);
               setRowTooltip(
                 `row-m-${key}`,
-                grossMaker != null ? `Bruto Beli: ${fmtGrossUsdt(grossMaker)} USDT` : ""
+                grossMaker != null ? `Bruto Beli Maker: ${fmtGrossUsdt(grossMaker)} USDT` : ""
               );
             }
           } else {
@@ -1258,7 +1258,7 @@
                 const grossTaker = calcGrossUsdt(targetSize, config.takerFee);
                 setRowTooltip(
                   `row-t-${key}`,
-                  grossTaker != null ? `Bruto Beli: ${fmtGrossUsdt(grossTaker)} USDT` : ""
+                  grossTaker != null ? `Bruto Beli Taker: ${fmtGrossUsdt(grossTaker)} USDT` : ""
                 );
               }
             } else {
