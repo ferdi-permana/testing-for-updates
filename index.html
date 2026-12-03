@@ -366,6 +366,7 @@
 
   <script>
     const REFRESH_SECONDS = 600;
+    const AUTO_REFRESH_ENABLED = true; // true = otomatis 10 menit, false = manual
     const REQUEST_TIMEOUT_MS = 14000;
 
     let currentSimMode = 'buy';
@@ -451,9 +452,23 @@
 
     function startCountdown() {
       clearInterval(state.countdownTimer);
-      els.countdown.textContent = "Manual";
+
+      if (!AUTO_REFRESH_ENABLED) {
+        els.countdown.textContent = "Manual";
+        state.countdownTimer = setInterval(() => {
+          renderSourceAges();
+        }, 1000);
+        return;
+      }
+
+      els.countdown.textContent = formatCountdown(state.countdown);
       state.countdownTimer = setInterval(() => {
+        state.countdown = Math.max(0, state.countdown - 1);
+        els.countdown.textContent = formatCountdown(state.countdown);
         renderSourceAges();
+        if (state.countdown <= 0) {
+          refreshAll();
+        }
       }, 1000);
     }
 
@@ -586,7 +601,7 @@
       state.inFlight = false;
       els.refreshButton.disabled = false;
       state.countdown = REFRESH_SECONDS;
-      els.countdown.textContent = "Manual";
+      els.countdown.textContent = AUTO_REFRESH_ENABLED ? formatCountdown(state.countdown) : "Manual";
       setCycleStatus("fresh", `Updated ${formatTime(new Date())}`);
 
       render();
@@ -945,7 +960,6 @@
       }
     }
 
-    // Khusus tombol kamera di samping toggle Beli/Jual: tangkap Topbar (termasuk pill Updated) + area BCA & Simulator
     async function copyQuoteScreenshot() {
       const btn = document.getElementById("screenshot-quote-btn");
       const originalText = btn.textContent;
@@ -1049,7 +1063,6 @@
         const tokoTaker    = getUiTakerRate("rate-t-tokocrypto");
         const pintuTaker   = getUiTakerRate("rate-t-pintu");
 
-        // Reku di-exclude dari perhitungan bestTaker
         let validTakers = [indodaxTaker, tokoTaker, pintuTaker].filter(val => val > 0);
 
         if (validTakers.length === 0 && state.exchanges) {
@@ -1168,7 +1181,6 @@
         pintu: activeFeeStructure.pintu 
       };
 
-      // Hitung & tampilkan USDT Bruto khusus saat mode Beli
       const grossTokoEl = document.getElementById("gross-usdt-tokocrypto");
       const grossPintuEl = document.getElementById("gross-usdt-pintu");
 
@@ -1214,7 +1226,6 @@
           return; 
         }
 
-        // Pada mode Beli, Tokocrypto dan Pintu Pro menghitung average price murni tanpa fee
         const stripBuyFee = (currentSimMode === 'buy' && (key === 'tokocrypto' || key === 'pintu'));
 
         if (currentSimMode === 'buy') {
