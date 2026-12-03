@@ -98,20 +98,38 @@
     .bca-rate-number.trend-buy { color: var(--buy); }
     .bca-rate-number.trend-sell { color: var(--sell); }
     .meta { font-size: 11px; color: var(--muted); }
-    .sim-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .sim-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .sim-top-controls { display: flex; align-items: center; margin-bottom: 10px; }
+    .sim-title-heading { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
     
     .sim-mode-toggle { display: inline-flex; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); padding: 2px; align-items: center; }
     .sim-mode-btn { border: none; background: transparent; padding: 4px 12px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; color: var(--muted); min-height: 28px; }
     .sim-mode-btn.active-buy { background: var(--buy); color: #ffffff; }
     .sim-mode-btn.active-sell { background: var(--sell); color: #ffffff; }
 
-    .sim-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; }
-    .sim-controls { display: flex; flex-direction: column; gap: 10px; flex: 0 0 180px; }
+    .sim-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; height: 100%; }
+    .sim-controls { display: flex; flex-direction: column; gap: 8px; flex: 0 0 235px; }
     .sim-input-wrapper { display: flex; flex-direction: column; gap: 4px; }
     .sim-input-wrapper label { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .sim-input-wrapper input, .sim-input-wrapper select { width: 100%; min-height: 36px; font-weight: 700; font-size: 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
-    .sim-results-wrapper { display: flex; gap: 12px; flex: 1; justify-content: flex-end; }
-    .sim-exchange-result { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; min-width: 175px; display: flex; flex-direction: column; gap: 4px; }
+    .sim-input-wrapper input, .sim-input-wrapper select { width: 100%; min-height: 32px; height: 32px; font-weight: 700; font-size: 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
+    .sim-gross-box {
+      width: 100%;
+      min-height: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .sim-results-wrapper { display: flex; gap: 12px; flex: 1; justify-content: flex-end; align-items: stretch; }
+    .sim-exchange-result { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; min-width: 170px; display: flex; flex-direction: column; gap: 4px; }
     .sim-select-wrapper { margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--line); }
     .sim-select-wrapper select { width: 100%; min-height: 26px; height: 26px; font-size: 11px; font-weight: 600; padding: 0 4px; text-align-last: center; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
     .sim-ex-title { font-size: 11px; font-weight: 700; color: var(--muted); }
@@ -179,7 +197,7 @@
     .exchange-card table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     .exchange-card th { padding: 8px 12px; font-weight: 700; color: var(--muted); text-align: right; border-bottom: 1px solid var(--line); background: var(--bg); font-size: 11px; }
     .exchange-card th:first-child { text-align: center; width: 35px; }
-    .exchange-card td { padding: 7px 12px; text-align: right; border-bottom: 1px solid rgba(0,0,0,0.03); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .exchange-card td { padding: 7px 12px; text-align: right; border-bottom: 1px solid rgba(128, 128, 128, 0.12); font-variant-numeric: tabular-nums; line-height: 1.2; }
     .exchange-card td:first-child { color: var(--muted); text-align: center; font-weight: 600; }
     
     .source-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 32px; }
@@ -261,25 +279,34 @@
         </div>
 
         <div class="simulator-panel">
-          <div class="sim-header">
-            <span id="sim-title-label">Simulasi Beli USDT (Harga Bersih)</span>
-            <div style="display: flex; align-items: center;">
-
-              <button class="btn-camera-partial" id="screenshot-quote-btn" type="button" onclick="copyQuoteScreenshot()">📸</button>
-              
-              <div class="sim-mode-toggle">
-                <button type="button" class="sim-mode-btn active-buy" id="btn-mode-buy" onclick="setSimMode('buy')">Beli</button>
-                <button type="button" class="sim-mode-btn" id="btn-mode-sell" onclick="setSimMode('sell')">Jual</button>
-              </div>
-            </div>
-          </div>
           <div class="sim-row">
             <div class="sim-controls">
+              <div class="sim-top-controls">
+                <button class="btn-camera-partial" id="screenshot-quote-btn" type="button" onclick="copyQuoteScreenshot()">📸</button>
+                <div class="sim-mode-toggle">
+                  <button type="button" class="sim-mode-btn active-buy" id="btn-mode-buy" onclick="setSimMode('buy')">Beli</button>
+                  <button type="button" class="sim-mode-btn" id="btn-mode-sell" onclick="setSimMode('sell')">Jual</button>
+                </div>
+              </div>
+
+              <div class="sim-title-heading" id="sim-title-label">SIMULASI BELI USDT</div>
+
               <div class="sim-input-wrapper">
-                <label for="calc-usdt-size" id="sim-input-label">Ukuran Beli (USDT)</label>
+                <label for="calc-usdt-size" id="sim-input-label">Ukuran Beli USDT (Neto)</label>
                 <input type="text" id="calc-usdt-size" value="100" oninput="formatNumberInput(this); calculateSimulatedRates();">
               </div>
+
+              <div class="sim-input-wrapper" id="gross-tokocrypto-wrapper">
+                <label for="gross-usdt-tokocrypto">Ukuran Beli USDT (Bruto Tokocrypto)</label>
+                <div class="sim-gross-box" id="gross-usdt-tokocrypto">-</div>
+              </div>
+
+              <div class="sim-input-wrapper" id="gross-pintu-wrapper">
+                <label for="gross-usdt-pintu">Ukuran Beli USDT (Bruto Pintu)</label>
+                <div class="sim-gross-box" id="gross-usdt-pintu">-</div>
+              </div>
             </div>
+
             <div class="sim-results-wrapper">
               <div class="sim-exchange-result">
                 <span class="sim-ex-title" style="color: #704fea;">Reku</span>
@@ -418,9 +445,15 @@
       renderShell();
       bindEvents();
       initTheme();
-      //refreshAll();
-      startCountdown();
-    }
+      setSimMode('buy');
+      refreshAll();
+    function startCountdown() {
+  clearInterval(state.countdownTimer);
+  els.countdown.textContent = "Manual";
+  state.countdownTimer = setInterval(() => {
+    renderSourceAges();
+  }, 1000);
+}
 
     function setSimMode(mode) {
       currentSimMode = mode;
@@ -428,17 +461,23 @@
       const btnSell = document.getElementById("btn-mode-sell");
       const labelInput = document.getElementById("sim-input-label");
       const labelTitle = document.getElementById("sim-title-label");
+      const grossTokoWrap = document.getElementById("gross-tokocrypto-wrapper");
+      const grossPintuWrap = document.getElementById("gross-pintu-wrapper");
 
       if (mode === 'buy') {
         btnBuy.className = "sim-mode-btn active-buy";
         btnSell.className = "sim-mode-btn";
-        labelInput.textContent = "Ukuran Beli (USDT)";
-        labelTitle.textContent = "Simulasi Beli USDT (Harga Bersih)";
+        labelInput.textContent = "Ukuran Beli USDT (Neto)";
+        labelTitle.textContent = "SIMULASI BELI USDT";
+        if (grossTokoWrap) grossTokoWrap.style.display = "flex";
+        if (grossPintuWrap) grossPintuWrap.style.display = "flex";
       } else {
         btnBuy.className = "sim-mode-btn";
         btnSell.className = "sim-mode-btn active-sell";
         labelInput.textContent = "Ukuran Jual (USDT)";
-        labelTitle.textContent = "Simulasi Jual USDT (Hasil Bersih)";
+        labelTitle.textContent = "SIMULASI JUAL USDT";
+        if (grossTokoWrap) grossTokoWrap.style.display = "none";
+        if (grossPintuWrap) grossPintuWrap.style.display = "none";
       }
 
       calculateSimulatedRates();
@@ -639,26 +678,27 @@
     }
 
     async function fetchIndodax() {
-  const VERCEL_PROXY_URL = "https://indodax-proxy-vercel.vercel.app/api";
+      const VERCEL_PROXY_URL = "https://indodax-proxy-vercel.vercel.app/api";
 
-  try {
-    const response = await fetch(VERCEL_PROXY_URL, { cache: "no-store" });
-    
-    if (!response.ok) {
-      throw new Error(`HTTP Error Status: ${response.status}`);
+      try {
+        const response = await fetch(VERCEL_PROXY_URL, { cache: "no-store" });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP Error Status: ${response.status}`);
+        }
+
+        const book = await response.json();
+
+        const bids = normalizePriceQtySide(book.buy || book.bids || [], "bid");
+        const asks = normalizePriceQtySide(book.sell || book.asks || [], "ask");
+
+        return finalizeBook({ symbol: "USDTIDR", bids, asks, fetchedAt: new Date() });
+      } catch (error) {
+        console.error("Gagal memuat Indodax via Vercel Hybrid:", error);
+        throw error;
+      }
     }
 
-    const book = await response.json();
-
-    const bids = normalizePriceQtySide(book.buy || book.bids || [], "bid");
-    const asks = normalizePriceQtySide(book.sell || book.asks || [], "ask");
-
-    return finalizeBook({ symbol: "USDTIDR", bids, asks, fetchedAt: new Date() });
-  } catch (error) {
-    console.error("Gagal memuat Indodax via Vercel Hybrid:", error);
-    throw error;
-  }
-}
     async function fetchPintu() {
       const payload = await fetchJsonWithCandidates([
         "https://api.pintu.pro/v1/public/get-book?symbol=USDT-IDR&depth=20",
@@ -789,6 +829,10 @@
       if (value == null || !isFinite(value)) return "-";
       return new Intl.NumberFormat("id-ID", { maximumFractionDigits: value < 1 ? 6 : 2 }).format(value);
     }
+    function fmtGrossUsdt(value) {
+      if (value == null || !isFinite(value) || value <= 0) return "-";
+      return new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+    }
     function formatDateTime(v) { return new Intl.DateTimeFormat("id-ID", { dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Jakarta" }).format(new Date(v)); }
     function formatTime(v) { return new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(v)); }
     function parseLocaleNumber(v) {
@@ -870,6 +914,12 @@
       throw new Error("Izin Clipboard disekat oleh browser atau tidak didukung di perangkat ini.");
     }
 
+    function getActiveBgColor() {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bodyStyle = getComputedStyle(document.body);
+      return (rootStyle.getPropertyValue("--bg") || bodyStyle.backgroundColor || "#f5f7f9").trim();
+    }
+
     async function copyScreenshot() {
       const btn = document.getElementById("screenshot-btn");
       const originalText = btn.textContent;
@@ -882,7 +932,7 @@
         const canvas = await html2canvas(element, {
           scale: 2,
           useCORS: true,
-          backgroundColor: getComputedStyle(document.body).backgroundColor
+          backgroundColor: getActiveBgColor()
         });
 
         canvas.toBlob(async (blob) => {
@@ -906,6 +956,7 @@
       }
     }
 
+    // Khusus tombol kamera di samping toggle Beli/Jual: tangkap Topbar (termasuk pill Updated) + area BCA & Simulator
     async function copyQuoteScreenshot() {
       const btn = document.getElementById("screenshot-quote-btn");
       const originalText = btn.textContent;
@@ -914,13 +965,38 @@
         btn.disabled = true;
         btn.textContent = "⏳";
 
-        const element = document.getElementById("quote-capture-area");
-        if (!element) throw new Error("Elemen area Quote tidak ditemukan.");
+        const topbarEl = document.querySelector("header.topbar");
+        const quoteAreaEl = document.getElementById("quote-capture-area");
+        const pageEl = document.querySelector(".page");
+        if (!topbarEl || !quoteAreaEl || !pageEl) throw new Error("Elemen area capture tidak ditemukan.");
 
-        const canvas = await html2canvas(element, {
+        const bgColor = getActiveBgColor();
+        const pageRect = pageEl.getBoundingClientRect();
+        const topbarRect = topbarEl.getBoundingClientRect();
+        const quoteRect = quoteAreaEl.getBoundingClientRect();
+
+        const minLeft = Math.min(topbarRect.left, quoteRect.left);
+        const maxRight = Math.max(topbarRect.right, quoteRect.right);
+        const minTop = Math.min(topbarRect.top, quoteRect.top);
+        const maxBottom = Math.max(topbarRect.bottom, quoteRect.bottom);
+
+        const padX = 12;
+        const padY = 12;
+        const captureX = Math.max(0, Math.floor(minLeft - pageRect.left - padX));
+        const captureY = Math.max(0, Math.floor(minTop - pageRect.top - padY));
+        const captureWidth = Math.ceil((maxRight - minLeft) + padX * 2);
+        const captureHeight = Math.ceil((maxBottom - minTop) + padY * 2);
+
+        const canvas = await html2canvas(pageEl, {
           scale: 2,
           useCORS: true,
-          backgroundColor: getComputedStyle(document.body).backgroundColor
+          backgroundColor: bgColor,
+          x: captureX,
+          y: captureY,
+          width: captureWidth,
+          height: captureHeight,
+          scrollX: -window.scrollX,
+          scrollY: -window.scrollY
         });
 
         canvas.toBlob(async (blob) => {
@@ -989,7 +1065,7 @@
 
         if (validTakers.length === 0 && state.exchanges) {
           Object.keys(state.exchanges).forEach(key => {
-            if (key === "reku") return; // Exclude Reku pada fallback
+            if (key === "reku") return;
             const ex = state.exchanges[key];
             if (ex && !ex.error) {
               if (currentSimMode === 'buy' && ex.asks && ex.asks[0]) validTakers.push(ex.asks[0].price);
@@ -1103,6 +1179,26 @@
         pintu: activeFeeStructure.pintu 
       };
 
+      // Hitung & tampilkan USDT Bruto khusus saat mode Beli
+      const grossTokoEl = document.getElementById("gross-usdt-tokocrypto");
+      const grossPintuEl = document.getElementById("gross-usdt-pintu");
+
+      if (currentSimMode === 'buy') {
+        if (targetSize > 0) {
+          const tokoTakerFee = ratesConfig.tokocrypto.takerFee || 0;
+          const pintuTakerFee = ratesConfig.pintu.takerFee || 0;
+
+          const grossToko = tokoTakerFee < 1 ? targetSize / (1 - tokoTakerFee) : targetSize;
+          const grossPintu = pintuTakerFee < 1 ? targetSize / (1 - pintuTakerFee) : targetSize;
+
+          if (grossTokoEl) grossTokoEl.textContent = fmtGrossUsdt(grossToko);
+          if (grossPintuEl) grossPintuEl.textContent = fmtGrossUsdt(grossPintu);
+        } else {
+          if (grossTokoEl) grossTokoEl.textContent = "-";
+          if (grossPintuEl) grossPintuEl.textContent = "-";
+        }
+      }
+
       const processRounding = (val) => {
         if (!val || isNaN(val)) return "Rp -";
         let rounded = 0;
@@ -1129,10 +1225,13 @@
           return; 
         }
 
+        // Pada mode Beli, Tokocrypto dan Pintu Pro menghitung average price murni tanpa fee
+        const stripBuyFee = (currentSimMode === 'buy' && (key === 'tokocrypto' || key === 'pintu'));
+
         if (currentSimMode === 'buy') {
           const bestBidPrice = data.bids && data.bids[0] ? data.bids[0].price : null;
           if (bestBidPrice && !isNaN(bestBidPrice)) {
-            const exactMakerPrice = bestBidPrice * (1 + config.makerFee);
+            const exactMakerPrice = stripBuyFee ? bestBidPrice : bestBidPrice * (1 + config.makerFee);
             mEl.textContent = processRounding(exactMakerPrice);
           } else {
             mEl.textContent = "Rp -";
@@ -1160,7 +1259,7 @@
 
             if (totalFilledQty > 0) {
               const vwapPrice = totalCostIdr / totalFilledQty;
-              const exactTakerPrice = vwapPrice * (1 + config.takerFee);
+              const exactTakerPrice = stripBuyFee ? vwapPrice : vwapPrice * (1 + config.takerFee);
               tEl.textContent = processRounding(exactTakerPrice);
             } else {
               tEl.textContent = "Rp -";
