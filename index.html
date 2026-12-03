@@ -256,7 +256,7 @@
         <button class="primary" id="screenshot-btn" type="button" onclick="copyScreenshot()">📸</button>
         <button class="success" id="btn-push-gsheet" type="button" onclick="pushSnapshotToGsheet()">Request</button>
         <span class="pill" id="cycle-status"><span class="status-dot delayed"></span><span>Menunggu data</span></span>
-        <span class="pill">Perbarui dalam: <strong id="countdown">10m 00s</strong></span>
+        <span class="pill">Perbarui dalam: <strong id="countdown">Manual</strong></span>
         <button class="primary" id="refresh-button" type="button">Perbarui</button>
       </div>
     </header>
@@ -446,15 +446,17 @@
       bindEvents();
       initTheme();
       setSimMode('buy');
+      startCountdown();
       refreshAll();
     }
+
     function startCountdown() {
-  clearInterval(state.countdownTimer);
-  els.countdown.textContent = "Manual";
-  state.countdownTimer = setInterval(() => {
-    renderSourceAges();
-  }, 1000);
-}
+      clearInterval(state.countdownTimer);
+      els.countdown.textContent = "Manual";
+      state.countdownTimer = setInterval(() => {
+        renderSourceAges();
+      }, 1000);
+    }
 
     function setSimMode(mode) {
       currentSimMode = mode;
@@ -585,23 +587,10 @@
       state.inFlight = false;
       els.refreshButton.disabled = false;
       state.countdown = REFRESH_SECONDS;
-      els.countdown.textContent = formatCountdown(state.countdown);
+      els.countdown.textContent = "Manual";
       setCycleStatus("fresh", `Updated ${formatTime(new Date())}`);
 
       render();
-    }
-
-    function startCountdown() {
-      clearInterval(state.countdownTimer);
-      state.countdownTimer = setInterval(() => {
-        state.countdown -= 1;
-        if (state.countdown <= 0) {
-          state.countdown = REFRESH_SECONDS;
-          refreshAll();
-        }
-        els.countdown.textContent = formatCountdown(state.countdown);
-        renderSourceAges();
-      }, 1000);
     }
 
     function render() {
@@ -1310,6 +1299,7 @@
           }
         }
       });
+    }
   </script>
 </body>
 </html>
