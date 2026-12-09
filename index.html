@@ -98,7 +98,9 @@
     .bca-rate-number.trend-buy { color: var(--buy); }
     .bca-rate-number.trend-sell { color: var(--sell); }
     .meta { font-size: 11px; color: var(--muted); }
-    .sim-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .sim-header { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sim-title-group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sim-gross-select { width: auto; min-width: 78px; height: 24px; min-height: 24px; padding: 0 20px 0 8px; font-size: 11px; font-weight: 700; text-transform: none; letter-spacing: 0; border-radius: 5px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
     
     .sim-mode-toggle { display: inline-flex; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); padding: 2px; align-items: center; }
     .sim-mode-btn { border: none; background: transparent; padding: 4px 12px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; color: var(--muted); min-height: 28px; }
@@ -278,7 +280,14 @@
 
         <div class="simulator-panel">
           <div class="sim-header">
-            <span id="sim-title-label">SIMULASI BELI USDT</span>
+            <div class="sim-title-group">
+              <span id="sim-title-label">SIMULASI BELI USDT</span>
+              <select id="sim-gross-exchange" class="sim-gross-select" aria-label="Pilih exchange bruto" onchange="calculateSimulatedRates();">
+                <option value="">Select</option>
+                <option value="tokocrypto">TC</option>
+                <option value="pintu">Pintu</option>
+              </select>
+            </div>
             <div style="display: flex; align-items: center;">
               <button class="btn-camera-partial" id="screenshot-quote-btn" type="button" onclick="copyQuoteScreenshot()">📸</button>
               <div class="sim-mode-toggle">
@@ -295,14 +304,14 @@
                 <input type="text" id="calc-usdt-size" value="100" oninput="formatNumberInput(this); calculateSimulatedRates();">
               </div>
 
-              <div class="sim-input-wrapper" id="gross-tokocrypto-wrapper">
-                <label for="gross-usdt-tokocrypto">Ukuran Beli USDT (Bruto Tokocrypto)</label>
-                <div class="sim-gross-box" id="gross-usdt-tokocrypto">-</div>
+              <div class="sim-input-wrapper" id="gross-maker-wrapper" style="display: none;">
+                <label for="gross-usdt-maker" id="gross-maker-label">Ukuran Beli Bruto USDT Tokocrypto (Maker)</label>
+                <div class="sim-gross-box" id="gross-usdt-maker">-</div>
               </div>
 
-              <div class="sim-input-wrapper" id="gross-pintu-wrapper">
-                <label for="gross-usdt-pintu">Ukuran Beli USDT (Bruto Pintu)</label>
-                <div class="sim-gross-box" id="gross-usdt-pintu">-</div>
+              <div class="sim-input-wrapper" id="gross-taker-wrapper" style="display: none;">
+                <label for="gross-usdt-taker" id="gross-taker-label">Ukuran Beli Bruto USDT (Taker)</label>
+                <div class="sim-gross-box" id="gross-usdt-taker">-</div>
               </div>
             </div>
 
@@ -325,8 +334,8 @@
               </div>
               <div class="sim-exchange-result">
                 <span class="sim-ex-title" style="color: #087f5b;">Tokocrypto</span>
-                <div class="sim-rate-row"><span>Maker (M):</span> <span class="rate-val m" id="rate-m-tokocrypto">Rp -</span></div>
-                <div class="sim-rate-row"><span>Taker (T):</span> <span class="rate-val t" id="rate-t-tokocrypto">Rp -</span></div>
+                <div class="sim-rate-row" id="row-m-tokocrypto"><span>Maker (M):</span> <span class="rate-val m" id="rate-m-tokocrypto">Rp -</span></div>
+                <div class="sim-rate-row" id="row-t-tokocrypto"><span>Taker (T):</span> <span class="rate-val t" id="rate-t-tokocrypto">Rp -</span></div>
                 <div class="sim-select-wrapper">
                   <select id="lvl-tokocrypto" onchange="calculateSimulatedRates();">
                     <option value="regular">Regular</option>
@@ -344,8 +353,8 @@
               </div>
               <div class="sim-exchange-result">
                 <span class="sim-ex-title" style="color: #00a896;">Pintu Pro</span>
-                <div class="sim-rate-row"><span>Maker (M):</span> <span class="rate-val m" id="rate-m-pintu">Rp -</span></div>
-                <div class="sim-rate-row"><span>Taker (T):</span> <span class="rate-val t" id="rate-t-pintu">Rp -</span></div>
+                <div class="sim-rate-row" id="row-m-pintu"><span>Maker (M):</span> <span class="rate-val m" id="rate-m-pintu">Rp -</span></div>
+                <div class="sim-rate-row" id="row-t-pintu"><span>Taker (T):</span> <span class="rate-val t" id="rate-t-pintu">Rp -</span></div>
               </div>
             </div>
           </div>
@@ -478,23 +487,24 @@
       const btnSell = document.getElementById("btn-mode-sell");
       const labelInput = document.getElementById("sim-input-label");
       const labelTitle = document.getElementById("sim-title-label");
-      const grossTokoWrap = document.getElementById("gross-tokocrypto-wrapper");
-      const grossPintuWrap = document.getElementById("gross-pintu-wrapper");
+      const grossSelect = document.getElementById("sim-gross-exchange");
+      const makerWrap = document.getElementById("gross-maker-wrapper");
+      const takerWrap = document.getElementById("gross-taker-wrapper");
 
       if (mode === 'buy') {
         btnBuy.className = "sim-mode-btn active-buy";
         btnSell.className = "sim-mode-btn";
         labelInput.textContent = "Ukuran Beli USDT (Neto)";
         labelTitle.textContent = "SIMULASI BELI USDT";
-        if (grossTokoWrap) grossTokoWrap.style.display = "flex";
-        if (grossPintuWrap) grossPintuWrap.style.display = "flex";
+        if (grossSelect) grossSelect.style.display = "inline-block";
       } else {
         btnBuy.className = "sim-mode-btn";
         btnSell.className = "sim-mode-btn active-sell";
         labelInput.textContent = "Ukuran Jual (USDT)";
         labelTitle.textContent = "SIMULASI JUAL USDT";
-        if (grossTokoWrap) grossTokoWrap.style.display = "none";
-        if (grossPintuWrap) grossPintuWrap.style.display = "none";
+        if (grossSelect) grossSelect.style.display = "none";
+        if (makerWrap) makerWrap.style.display = "none";
+        if (takerWrap) takerWrap.style.display = "none";
       }
 
       calculateSimulatedRates();
@@ -511,8 +521,10 @@
       
       const lvlIndodax = document.getElementById("lvl-indodax");
       const lvlToko = document.getElementById("lvl-tokocrypto");
+      const grossExchangeSelect = document.getElementById("sim-gross-exchange");
       if (lvlIndodax) lvlIndodax.addEventListener("change", calculateSimulatedRates);
       if (lvlToko) lvlToko.addEventListener("change", calculateSimulatedRates);
+      if (grossExchangeSelect) grossExchangeSelect.addEventListener("change", calculateSimulatedRates);
     }
 
     function renderShell() {
@@ -1181,24 +1193,66 @@
         pintu: activeFeeStructure.pintu 
       };
 
-      const grossTokoEl = document.getElementById("gross-usdt-tokocrypto");
-      const grossPintuEl = document.getElementById("gross-usdt-pintu");
+      const grossSelectEl = document.getElementById("sim-gross-exchange");
+      const makerWrapEl = document.getElementById("gross-maker-wrapper");
+      const takerWrapEl = document.getElementById("gross-taker-wrapper");
+      const makerLabelEl = document.getElementById("gross-maker-label");
+      const takerLabelEl = document.getElementById("gross-taker-label");
+      const makerBoxEl = document.getElementById("gross-usdt-maker");
+      const takerBoxEl = document.getElementById("gross-usdt-taker");
 
-      if (currentSimMode === 'buy') {
-        if (targetSize > 0) {
-          const tokoTakerFee = ratesConfig.tokocrypto.takerFee || 0;
-          const pintuTakerFee = ratesConfig.pintu.takerFee || 0;
+      const selectedGrossEx = (currentSimMode === 'buy' && grossSelectEl) ? grossSelectEl.value : "";
 
-          const grossToko = tokoTakerFee < 1 ? targetSize / (1 - tokoTakerFee) : targetSize;
-          const grossPintu = pintuTakerFee < 1 ? targetSize / (1 - pintuTakerFee) : targetSize;
+      if (selectedGrossEx === "tokocrypto" || selectedGrossEx === "pintu") {
+        const isTc = selectedGrossEx === "tokocrypto";
+        const exFeeCfg = ratesConfig[selectedGrossEx];
+        const exSnapshot = state.exchanges ? state.exchanges[selectedGrossEx] : null;
+        const hasSnapshotData = Boolean(exSnapshot && !exSnapshot.error);
 
-          if (grossTokoEl) grossTokoEl.textContent = fmtGrossUsdt(grossToko);
-          if (grossPintuEl) grossPintuEl.textContent = fmtGrossUsdt(grossPintu);
-        } else {
-          if (grossTokoEl) grossTokoEl.textContent = "-";
-          if (grossPintuEl) grossPintuEl.textContent = "-";
+        if (makerWrapEl) makerWrapEl.style.display = "flex";
+        if (takerWrapEl) takerWrapEl.style.display = "flex";
+        if (makerLabelEl) {
+          makerLabelEl.textContent = isTc
+            ? "Ukuran Beli Bruto USDT Tokocrypto (Maker)"
+            : "Ukuran Beli Bruto USDT Pintu (Maker)";
         }
+        if (takerLabelEl) {
+          takerLabelEl.textContent = "Ukuran Beli Bruto USDT (Taker)";
+        }
+
+        if (targetSize > 0 && hasSnapshotData && exFeeCfg) {
+          const mFee = Number(exFeeCfg.makerFee || 0);
+          const tFee = Number(exFeeCfg.takerFee || 0);
+          const grossMaker = mFee < 1 ? targetSize / (1 - mFee) : targetSize;
+          const grossTaker = tFee < 1 ? targetSize / (1 - tFee) : targetSize;
+
+          if (makerBoxEl) makerBoxEl.textContent = fmtGrossUsdt(grossMaker);
+          if (takerBoxEl) takerBoxEl.textContent = fmtGrossUsdt(grossTaker);
+        } else {
+          if (makerBoxEl) makerBoxEl.textContent = "-";
+          if (takerBoxEl) takerBoxEl.textContent = "-";
+        }
+      } else {
+        if (makerWrapEl) makerWrapEl.style.display = "none";
+        if (takerWrapEl) takerWrapEl.style.display = "none";
+        if (makerBoxEl) makerBoxEl.textContent = "-";
+        if (takerBoxEl) takerBoxEl.textContent = "-";
       }
+
+      const setRowTooltip = (rowId, text) => {
+        const rowEl = document.getElementById(rowId);
+        if (!rowEl) return;
+        if (text) {
+          rowEl.setAttribute("title", text);
+        } else {
+          rowEl.removeAttribute("title");
+        }
+      };
+
+      const calcGrossUsdt = (netUsdt, fee) => {
+        if (!netUsdt || netUsdt <= 0 || fee == null || isNaN(fee) || (1 - fee) <= 0) return null;
+        return netUsdt / (1 - fee);
+      };
 
       const processRounding = (val) => {
         if (!val || isNaN(val)) return "Rp -";
@@ -1219,10 +1273,16 @@
         const mEl = document.getElementById(`rate-m-${key}`); 
         const tEl = document.getElementById(`rate-t-${key}`);
         if (!mEl || !tEl) return;
+
+        const hasGrossHover = (key === 'tokocrypto' || key === 'pintu');
         
         if (!data || data.error || targetSize <= 0 || !config) { 
           mEl.textContent = "Rp -"; 
           tEl.textContent = "Rp -"; 
+          if (hasGrossHover) {
+            setRowTooltip(`row-m-${key}`, "");
+            setRowTooltip(`row-t-${key}`, "");
+          }
           return; 
         }
 
@@ -1231,8 +1291,16 @@
           if (bestBidPrice && !isNaN(bestBidPrice)) {
             const exactMakerPrice = bestBidPrice * (1 + config.makerFee);
             mEl.textContent = processRounding(exactMakerPrice);
+            if (hasGrossHover) {
+              const grossMaker = calcGrossUsdt(targetSize, config.makerFee);
+              setRowTooltip(
+                `row-m-${key}`,
+                grossMaker != null ? `Bruto Beli: ${fmtGrossUsdt(grossMaker)} USDT` : ""
+              );
+            }
           } else {
             mEl.textContent = "Rp -";
+            if (hasGrossHover) setRowTooltip(`row-m-${key}`, "");
           }
 
           let remainingSize = targetSize;
@@ -1259,14 +1327,27 @@
               const vwapPrice = totalCostIdr / totalFilledQty;
               const exactTakerPrice = vwapPrice * (1 + config.takerFee);
               tEl.textContent = processRounding(exactTakerPrice);
+              if (hasGrossHover) {
+                const grossTaker = calcGrossUsdt(targetSize, config.takerFee);
+                setRowTooltip(
+                  `row-t-${key}`,
+                  grossTaker != null ? `Bruto Beli: ${fmtGrossUsdt(grossTaker)} USDT` : ""
+                );
+              }
             } else {
               tEl.textContent = "Rp -";
+              if (hasGrossHover) setRowTooltip(`row-t-${key}`, "");
             }
           } else {
             tEl.textContent = "Rp -";
+            if (hasGrossHover) setRowTooltip(`row-t-${key}`, "");
           }
 
         } else {
+          if (hasGrossHover) {
+            setRowTooltip(`row-m-${key}`, "");
+            setRowTooltip(`row-t-${key}`, "");
+          }
           const bestAskPrice = data.asks && data.asks[0] ? data.asks[0].price : null;
           if (bestAskPrice && !isNaN(bestAskPrice)) {
             const exactMakerPrice = bestAskPrice * (1 - config.makerFee);
