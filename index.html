@@ -1226,12 +1226,10 @@
           return; 
         }
 
-        const stripBuyFee = (currentSimMode === 'buy' && (key === 'tokocrypto' || key === 'pintu'));
-
         if (currentSimMode === 'buy') {
           const bestBidPrice = data.bids && data.bids[0] ? data.bids[0].price : null;
           if (bestBidPrice && !isNaN(bestBidPrice)) {
-            const exactMakerPrice = stripBuyFee ? bestBidPrice : bestBidPrice * (1 + config.makerFee);
+            const exactMakerPrice = bestBidPrice * (1 + config.makerFee);
             mEl.textContent = processRounding(exactMakerPrice);
           } else {
             mEl.textContent = "Rp -";
@@ -1259,7 +1257,7 @@
 
             if (totalFilledQty > 0) {
               const vwapPrice = totalCostIdr / totalFilledQty;
-              const exactTakerPrice = stripBuyFee ? vwapPrice : vwapPrice * (1 + config.takerFee);
+              const exactTakerPrice = vwapPrice * (1 + config.takerFee);
               tEl.textContent = processRounding(exactTakerPrice);
             } else {
               tEl.textContent = "Rp -";
