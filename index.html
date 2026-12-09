@@ -305,12 +305,12 @@
               </div>
 
               <div class="sim-input-wrapper" id="gross-maker-wrapper" style="display: none;">
-                <label for="gross-usdt-maker" id="gross-maker-label">Ukuran Beli Bruto USDT Tokocrypto (Maker)</label>
+                <label for="gross-usdt-maker" id="gross-maker-label">Ukuran Beli Bruto USDT (Maker)</label>
                 <div class="sim-gross-box" id="gross-usdt-maker">-</div>
               </div>
 
               <div class="sim-input-wrapper" id="gross-taker-wrapper" style="display: none;">
-                <label for="gross-usdt-taker" id="gross-taker-label">Ukuran Beli Bruto USDT Tokocrypto (Taker)</label>
+                <label for="gross-usdt-taker" id="gross-taker-label">Ukuran Beli Bruto USDT (Taker)</label>
                 <div class="sim-gross-box" id="gross-usdt-taker">-</div>
               </div>
             </div>
@@ -1217,7 +1217,9 @@
             : "Ukuran Beli Bruto USDT Pintu (Maker)";
         }
         if (takerLabelEl) {
-          takerLabelEl.textContent = "Ukuran Beli Bruto USDT Pintu (Taker)";
+          takerLabelEl.textContent = isTc
+            ? "Ukuran Beli Bruto USDT Tokocrypto (Taker)"
+            : "Ukuran Beli Bruto USDT Pintu (Taker)";
         }
 
         if (targetSize > 0 && hasSnapshotData && exFeeCfg) {
